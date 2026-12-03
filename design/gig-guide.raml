@@ -1,0 +1,196 @@
+#%RAML 1.0
+title: Music Hub Gig Guide API
+version: v1
+baseUri: http://localhost:8080/music-api
+mediaType: application/json
+description: |
+  Live music listings for the Music Hub. Users sign up, log in and use the JWT
+  to read venues, performers and concerts, update venues and concerts and
+  remove concerts or performers.
+
+securitySchemes:
+  jwtBearer:
+    type: Pass Through
+    description: Send the token from /users/login in the Authorization header.
+    describedBy:
+      headers:
+        Authorization:
+          description: Bearer followed by the JWT
+          example: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+      responses:
+        401:
+          body:
+            properties:
+              message: string
+            example: { "message": "Access denied: no token provided" }
+
+types:
+  Message:
+    properties:
+      message: string
+  Venue:
+    properties:
+      _id?: string
+      name: string
+      city: string
+      address?: string
+      capacity?: integer
+      accessible?: boolean
+  VenueChanges:
+    properties:
+      name: string
+      city: string
+      address: string
+      capacity: integer
+      accessible: boolean
+  Performer:
+    properties:
+      _id?: string
+      name: string
+      genre: string
+      hometown?: string
+      members?: integer
+      spotifyUrl?: string
+  ConcertStatus:
+    type: string
+    enum: [on sale, sold out, postponed, cancelled]
+  Concert:
+    properties:
+      _id?: string
+      title: string
+      venue: string | Venue
+      performers: (string | Performer)[]
+      startsAt: datetime
+      ticketPrice?: number
+      status?: ConcertStatus
+  ConcertChanges:
+    properties:
+      title: string
+      startsAt: datetime
+      ticketPrice: number
+      status: ConcertStatus
+  VenueList:
+    properties:
+      count: integer
+      venues: Venue[]
+  PerformerList:
+    properties:
+      count: integer
+      performers: Performer[]
+  ConcertList:
+    properties:
+      count: integer
+      concerts: Concert[]
+  Credentials:
+    properties:
+      email: string
+      password:
+        type: string
+        minLength: 10
+        description: needs upper case, lower case, a number and a symbol
+
+resourceTypes:
+  listing:
+    get:
+      description: Get every <<resourcePathName>> document
+      responses:
+        200:
+          body: <<listType>>
+  single:
+    uriParameters:
+      id:
+        type: string
+        description: MongoDB ObjectId of the <<itemType>>
+    get?:
+      description: Get one <<itemType>> by id
+      responses:
+        200:
+          body: <<itemType>>
+        400:
+          body: Message
+        404:
+          body: Message
+    put?:
+      description: Replace the editable details of one <<itemType>>
+      responses:
+        200:
+          body:
+            properties:
+              message: string
+        400:
+          body: Message
+        404:
+          body: Message
+    delete?:
+      description: Remove one <<itemType>>
+      responses:
+        200:
+          body: Message
+        400:
+          body: Message
+        404:
+          body: Message
+
+/users:
+  /signup:
+    post:
+      description: Register a new user (password is stored as a bcrypt hash)
+      body: Credentials
+      responses:
+        201:
+          body:
+            example: { "message": "User created", "user": { "_id": "6b0f...", "email": "samuelsmith@test.com" } }
+        400:
+          body: Message
+        409:
+          body:
+            example: { "message": "Email is already registered" }
+  /login:
+    post:
+      description: Log in and receive a JWT that lasts two hours
+      body: Credentials
+      responses:
+        200:
+          body:
+            example: { "message": "Authentication success", "token": "eyJhbGciOi..." }
+        401:
+          body:
+            example: { "message": "Authentication failed" }
+
+/venues:
+  type: { listing: { listType: VenueList } }
+  securedBy: [jwtBearer]
+  get:
+    description: Every venue, sorted by city
+  /{id}:
+    type: { single: { itemType: Venue } }
+    securedBy: [jwtBearer]
+    get:
+    put:
+      body: VenueChanges
+
+/performers:
+  type: { listing: { listType: PerformerList } }
+  securedBy: [jwtBearer]
+  get:
+    description: Every performer, sorted by name
+  /{id}:
+    type: { single: { itemType: Performer } }
+    securedBy: [jwtBearer]
+    get:
+    delete:
+      description: Remove a performer and take them off every concert line-up
+
+/concerts:
+  type: { listing: { listType: ConcertList } }
+  securedBy: [jwtBearer]
+  get:
+    description: Every concert by date, with venue and performer names filled in
+  /{id}:
+    type: { single: { itemType: Concert } }
+    securedBy: [jwtBearer]
+    get:
+    put:
+      body: ConcertChanges
+      description: Replace the title, date, price and status of a concert (venue and line-up stay as they are)
+    delete:
