@@ -1,0 +1,1146 @@
+{
+  "info": {
+    "_postman_id": "354a0115-411d-4be5-a1ba-1e293dd20773",
+    "name": "Gig Guide API checks",
+    "description": "Tests for the Music Hub Gig Guide API. Reset the data first with: npm run seed -- --users",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "item": [
+    {
+      "name": "Users",
+      "item": [
+        {
+          "name": "Sign up SamuelSmith",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/users/signup",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "users",
+                "signup"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"SamuelSmith@test.com\",\n  \"password\": \"Pohutukawa#Riff27\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 201', () => pm.response.to.have.status(201));",
+                  "pm.test('only _id and email come back', () => pm.expect(pm.response.json().user).to.have.keys('_id', 'email'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Sign up StefaniGermanotta",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/users/signup",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "users",
+                "signup"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"StefaniGermanotta@test.com\",\n  \"password\": \"Tui!Encore4812\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 201', () => pm.response.to.have.status(201));",
+                  "pm.test('only _id and email come back', () => pm.expect(pm.response.json().user).to.have.keys('_id', 'email'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Sign up AdeleAdkins",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/users/signup",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "users",
+                "signup"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"AdeleAdkins@test.com\",\n  \"password\": \"Wharf%Bassline77\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 201', () => pm.response.to.have.status(201));",
+                  "pm.test('only _id and email come back', () => pm.expect(pm.response.json().user).to.have.keys('_id', 'email'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Sign up JelenaHadid",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/users/signup",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "users",
+                "signup"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"JelenaHadid@test.com\",\n  \"password\": \"Lantern^Setlist9\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 201', () => pm.response.to.have.status(201));",
+                  "pm.test('only _id and email come back', () => pm.expect(pm.response.json().user).to.have.keys('_id', 'email'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Sign up with a weak password",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/users/signup",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "users",
+                "signup"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"weak.user@test.com\",\n  \"password\": \"music123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 400', () => pm.response.to.have.status(400));",
+                  "pm.test('says what is wrong', () => pm.expect(pm.response.json().message).to.include('password'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Sign up with an email that is taken",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/users/signup",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "users",
+                "signup"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"samuelsmith@test.com\",\n  \"password\": \"Another#Pass2027\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 409', () => pm.response.to.have.status(409));",
+                  "pm.test('message is \"Email is already registered\"', () => pm.expect(pm.response.json().message).to.eql('Email is already registered'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Log in with the wrong password",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/users/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "users",
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"SamuelSmith@test.com\",\n  \"password\": \"Pohutukawa#Riff28\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 401', () => pm.response.to.have.status(401));",
+                  "pm.test('message is \"Authentication failed\"', () => pm.expect(pm.response.json().message).to.eql('Authentication failed'));",
+                  "pm.test('no token given', () => pm.expect(pm.response.json().token).to.be.undefined);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Log in SamuelSmith",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/users/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "users",
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"SamuelSmith@test.com\",\n  \"password\": \"Pohutukawa#Riff27\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('message is \"Authentication success\"', () => pm.expect(pm.response.json().message).to.eql('Authentication success'));",
+                  "const token = pm.response.json().token;",
+                  "pm.test('a JWT comes back', () => pm.expect(token.split('.')).to.have.lengthOf(3));",
+                  "pm.collectionVariables.set('token', token);"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Security checks",
+      "item": [
+        {
+          "name": "Concerts without a token",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/concerts",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "concerts"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 401', () => pm.response.to.have.status(401));",
+                  "pm.test('message is \"Access denied: no token provided\"', () => pm.expect(pm.response.json().message).to.eql('Access denied: no token provided'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Concerts with a fake token",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJoYWNrZXIifQ.bm90LWEtcmVhbC1zaWduYXR1cmU"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/concerts",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "concerts"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 401', () => pm.response.to.have.status(401));",
+                  "pm.test('message is \"Access denied: token is invalid or expired\"', () => pm.expect(pm.response.json().message).to.eql('Access denied: token is invalid or expired'));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Venues",
+      "item": [
+        {
+          "name": "Get all venues",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/venues",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "venues"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 200', () => pm.response.to.have.status(200));",
+                  "const body = pm.response.json();",
+                  "pm.test('5 venues listed', () => pm.expect(body.count).to.eql(5));",
+                  "const pav = body.venues.find(v => v.name === 'Hamilton Gardens Pavilion');",
+                  "pm.collectionVariables.set('venueId', pav._id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Get one venue",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/venues/{{venueId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "venues",
+                "{{venueId}}"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('right venue', () => pm.expect(pm.response.json().name).to.eql('Hamilton Gardens Pavilion'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Get venue with a badly formed id",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/venues/pavilion-01",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "venues",
+                "pavilion-01"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 400', () => pm.response.to.have.status(400));",
+                  "pm.test('message is \"Invalid venue id\"', () => pm.expect(pm.response.json().message).to.eql('Invalid venue id'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Update venue capacity",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/venues/{{venueId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "venues",
+                "{{venueId}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Hamilton Gardens Pavilion\",\n  \"city\": \"Hamilton\",\n  \"address\": \"Cobham Drive\",\n  \"capacity\": 2500,\n  \"accessible\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('message is \"Venue updated\"', () => pm.expect(pm.response.json().message).to.eql('Venue updated'));",
+                  "pm.test('capacity changed', () => pm.expect(pm.response.json().venue.capacity).to.eql(2500));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Update venue with a negative capacity",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/venues/{{venueId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "venues",
+                "{{venueId}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Hamilton Gardens Pavilion\",\n  \"city\": \"Hamilton\",\n  \"address\": \"Cobham Drive\",\n  \"capacity\": -40,\n  \"accessible\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 400', () => pm.response.to.have.status(400));",
+                  "pm.test('capacity rejected', () => pm.expect(pm.response.json().message).to.include('capacity'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Update a venue that does not exist",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/venues/6b0f00000000000000000000",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "venues",
+                "6b0f00000000000000000000"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Hamilton Gardens Pavilion\",\n  \"city\": \"Hamilton\",\n  \"address\": \"Cobham Drive\",\n  \"capacity\": 300,\n  \"accessible\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 404', () => pm.response.to.have.status(404));",
+                  "pm.test('message is \"Venue not found\"', () => pm.expect(pm.response.json().message).to.eql('Venue not found'));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Performers",
+      "item": [
+        {
+          "name": "Get all performers",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/performers",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "performers"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 200', () => pm.response.to.have.status(200));",
+                  "const body = pm.response.json();",
+                  "pm.test('7 performers listed', () => pm.expect(body.count).to.eql(7));",
+                  "pm.collectionVariables.set('performerId', body.performers.find(p => p.name === 'Kutumba')._id);",
+                  "pm.collectionVariables.set('dropPerformerId', body.performers.find(p => p.name === 'Teeks')._id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Get one performer",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/performers/{{performerId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "performers",
+                "{{performerId}}"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('right performer', () => pm.expect(pm.response.json().genre).to.eql('Nepali instrumental folk'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Get a performer that does not exist",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/performers/6b0f00000000000000000000",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "performers",
+                "6b0f00000000000000000000"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 404', () => pm.response.to.have.status(404));",
+                  "pm.test('message is \"Performer not found\"', () => pm.expect(pm.response.json().message).to.eql('Performer not found'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Delete performer",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/performers/{{dropPerformerId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "performers",
+                "{{dropPerformerId}}"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('message is \"Performer \"Teeks\" deleted\"', () => pm.expect(pm.response.json().message).to.eql('Performer \"Teeks\" deleted'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Delete the same performer again",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/performers/{{dropPerformerId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "performers",
+                "{{dropPerformerId}}"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 404', () => pm.response.to.have.status(404));",
+                  "pm.test('message is \"Performer not found\"', () => pm.expect(pm.response.json().message).to.eql('Performer not found'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Delete performer with a badly formed id",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/performers/teeks",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "performers",
+                "teeks"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 400', () => pm.response.to.have.status(400));",
+                  "pm.test('message is \"Invalid performer id\"', () => pm.expect(pm.response.json().message).to.eql('Invalid performer id'));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Concerts",
+      "item": [
+        {
+          "name": "Get all concerts",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/concerts",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "concerts"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 200', () => pm.response.to.have.status(200));",
+                  "const body = pm.response.json();",
+                  "pm.test('6 concerts listed', () => pm.expect(body.count).to.eql(6));",
+                  "pm.test('venue names filled in', () => pm.expect(body.concerts[0].venue.name).to.be.a('string'));",
+                  "pm.collectionVariables.set('concertId', body.concerts.find(c => c.title === 'Himalayan Strings Live')._id);",
+                  "pm.collectionVariables.set('dropConcertId', body.concerts.find(c => c.title === 'Teeks Unplugged')._id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Get one concert",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/concerts/{{concertId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "concerts",
+                "{{concertId}}"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 200', () => pm.response.to.have.status(200));",
+                  "const c = pm.response.json();",
+                  "pm.test('right concert', () => pm.expect(c.title).to.eql('Himalayan Strings Live'));",
+                  "pm.test('line-up has 2 performers', () => pm.expect(c.performers).to.have.lengthOf(2));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Get concert with a badly formed id",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/concerts/12345",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "concerts",
+                "12345"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 400', () => pm.response.to.have.status(400));",
+                  "pm.test('message is \"Invalid concert id\"', () => pm.expect(pm.response.json().message).to.eql('Invalid concert id'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Update concert to sold out",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/concerts/{{concertId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "concerts",
+                "{{concertId}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Himalayan Strings Live\",\n  \"startsAt\": \"2027-03-06T20:00:00+13:00\",\n  \"ticketPrice\": 70,\n  \"status\": \"sold out\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('message is \"Concert updated\"', () => pm.expect(pm.response.json().message).to.eql('Concert updated'));",
+                  "pm.test('status changed', () => pm.expect(pm.response.json().concert.status).to.eql('sold out'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Update concert with an unknown status",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/concerts/{{concertId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "concerts",
+                "{{concertId}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Himalayan Strings Live\",\n  \"startsAt\": \"2027-03-06T20:00:00+13:00\",\n  \"ticketPrice\": 70,\n  \"status\": \"maybe\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 400', () => pm.response.to.have.status(400));",
+                  "pm.test('status rejected', () => pm.expect(pm.response.json().message).to.include('status'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Delete concert",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/concerts/{{dropConcertId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "concerts",
+                "{{dropConcertId}}"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('message is \"Concert \"Teeks Unplugged\" deleted\"', () => pm.expect(pm.response.json().message).to.eql('Concert \"Teeks Unplugged\" deleted'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Delete a concert that does not exist",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/concerts/{{dropConcertId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "concerts",
+                "{{dropConcertId}}"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 404', () => pm.response.to.have.status(404));",
+                  "pm.test('message is \"Concert not found\"', () => pm.expect(pm.response.json().message).to.eql('Concert not found'));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080/music-api"
+    },
+    {
+      "key": "token",
+      "value": ""
+    },
+    {
+      "key": "venueId",
+      "value": ""
+    },
+    {
+      "key": "performerId",
+      "value": ""
+    },
+    {
+      "key": "dropPerformerId",
+      "value": ""
+    },
+    {
+      "key": "concertId",
+      "value": ""
+    },
+    {
+      "key": "dropConcertId",
+      "value": ""
+    }
+  ]
+}
